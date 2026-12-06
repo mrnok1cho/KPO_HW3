@@ -1,0 +1,38 @@
+services:
+  store:
+    build:
+      context: .
+      dockerfile: src/Store/Dockerfile
+    environment:
+      DATA_DIR: /data
+    volumes:
+      - store_data:/data
+    restart: unless-stopped
+
+  analyze:
+    build:
+      context: .
+      dockerfile: src/Analyze/Dockerfile
+    environment:
+      DATA_DIR: /data
+    volumes:
+      - analyze_data:/data
+    restart: unless-stopped
+
+  gateway:
+    build:
+      context: .
+      dockerfile: src/Gateway/Dockerfile
+    environment:
+      STORE_URL: http://store:8080
+      ANALYZE_URL: http://analyze:8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      - store
+      - analyze
+    restart: unless-stopped
+
+volumes:
+  store_data:
+  analyze_data:
