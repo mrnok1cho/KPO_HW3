@@ -1,0 +1,173 @@
+{
+  "info": {
+    "name": "ВышBuild - ДЗ 3",
+    "description": "Запросы к API Gateway. Сначала выполните Submit, выбрав файл в поле file.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "assignment",
+      "value": "HW3"
+    },
+    {
+      "key": "submissionId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        },
+        "description": "Проверка работы Gateway"
+      },
+      "response": []
+    },
+    {
+      "name": "Submit",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/submissions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "submissions"
+          ]
+        },
+        "description": "Сдача работы. Выбрать любой файл исходного кода в поле file.",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "student",
+              "type": "text",
+              "value": "Иван Иванов"
+            },
+            {
+              "key": "assignment",
+              "type": "text",
+              "value": "{{assignment}}"
+            },
+            {
+              "key": "file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    const data = pm.response.json();",
+              "    pm.collectionVariables.set('submissionId', data.submission.id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Report by submission",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/reports/{{submissionId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reports",
+            "{{submissionId}}"
+          ]
+        },
+        "description": "Отчёт конкретной сдачи"
+      },
+      "response": []
+    },
+    {
+      "name": "Assignment summary",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/assignments/{{assignment}}/reports",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "assignments",
+            "{{assignment}}",
+            "reports"
+          ]
+        },
+        "description": "Сводка по заданию"
+      },
+      "response": []
+    },
+    {
+      "name": "Report page",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/assignments/{{assignment}}/reports/view",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "assignments",
+            "{{assignment}}",
+            "reports",
+            "view"
+          ]
+        },
+        "description": "Таблица отчётов в HTML"
+      },
+      "response": []
+    },
+    {
+      "name": "Download artifact",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/submissions/{{submissionId}}/artifact",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "submissions",
+            "{{submissionId}}",
+            "artifact"
+          ]
+        },
+        "description": "Скачать ранее загруженный файл"
+      },
+      "response": []
+    }
+  ]
+}
